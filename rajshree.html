@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajshree Sancheti - Interactive Resume</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark: #0f172a;    /* Deep Navy */
+            --primary-blue: #1e3a8a;    /* Dark Blue Accent */
+            --secondary-blue: #3b82f6;  /* Highlighting Blue */
+            --bg-light: #f8fafc;        /* Off-white background */
+            --text-dark: #1e293b;       /* Soft black text */
+            --text-muted: #64748b;      /* Muted gray text */
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 60px; /* Offset for sticky navbar */
+        }
+
+        /* 1. Top Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--primary-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: var(--secondary-blue);
+        }
+
+        /* Layout Container */
+        .resume-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        /* 2. Left Sidebar */
+        .sidebar {
+            flex: 0 0 320px;
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+            text-align: center;
+        }
+
+        .profile-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border: 4px solid var(--primary-blue);
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .sidebar .tagline {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            text-align: left;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 25px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* 3. Right Main Content Section */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            scroll-margin-top: 80px; /* Perfect offset for smooth scrolling */
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary-blue);
+        }
+
+        /* Dynamic Timeline Entry Formats */
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .role-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .duration {
+            font-size: 0.85rem;
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .institution {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .timeline-item ul {
+            list-style-type: square;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-item li {
+            margin-bottom: 6px;
+        }
+
+        /* 4. Interactive Skills Section */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Utility Hidden Class for Interactive filtering */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .resume-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+                width: 100%;
+            }
+            .navbar {
+                font-size: 0.85rem;
+            }
+            .navbar a {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#summary">Summary</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+    </nav>
+
+    <div class="resume-container">
+        
+        <aside class="sidebar">
+            <div class="profile-placeholder">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h1>Rajshree Sancheti</h1> [cite: 1]
+            <div class="tagline">Head Girl Academic Leader<br>Aspiring Entrepreneur</div> [cite: 2]
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Jodhpur, Rajasthan, India</span> [cite: 2]
+                </div>
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <a href="tel:+918824111947">8824111947</a> [cite: 2]
+                </div>
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <a href="mailto:rajshreesancheti2008@gmail.com">rajshreesancheti2008@gmail.com</a> [cite: 2]
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="summary" class="section-card">
+                <h2 class="section-title">Professional Summary</h2> [cite: 3]
+                <p>High-achieving Class 12 graduate (CBSE, 93%) with a proven track record in academic excellence, institutional leadership, and entrepreneurial innovation. [cite: 4] Served as Head Girl, orchestrating cross-functional collaboration between students, faculty, and administration across high-impact school-wide initiatives. [cite: 5] Recognised at the Rajasthan State Level for entrepreneurship and startup innovation, demonstrating strong business acumen, creative problem-solving, and competitive presentation skills. [cite: 6]</p>
+            </section>
+
+            <section id="experience" class="section-card">
+                <h2 class="section-title">Leadership & Work Experience</h2> [cite: 11]
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-title">Head Girl</div> [cite: 12]
+                        <div class="duration">2025 - 2026</div> [cite: 13]
+                    </div>
+                    <div class="institution">Mahaveer Public School</div> [cite: 10]
+                    <ul>
+                        <li>Represented the entire student body of 2,500+ students as the primary liaison between students, faculty, and administration. [cite: 14]</li>
+                        <li>Conceptualised, planned, and led 10+ major school initiatives, ceremonies, and inter-house events. [cite: 15]</li>
+                        <li>Mentored and guided house captains and student committee members to foster institutional accountability and teamwork. [cite: 16]</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-title">Vice Head Girl</div> [cite: 18]
+                        <div class="duration">2024 - 2025</div> [cite: 19]
+                    </div>
+                    <div class="institution">Mahaveer Public School</div> [cite: 10]
+                    <ul>
+                        <li>Supported senior leadership in daily student management, discipline enforcement, and large-scale event operations. [cite: 20]</li>
+                        <li>Played a pivotal role in organizing inter-school competitions, annual functions, and community engagement initiatives. [cite: 21]</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-title">House Activity Captain</div> [cite: 23]
+                        <div class="duration">2023 - 2024</div> [cite: 24]
+                    </div>
+                    <div class="institution">Mahaveer Public School</div> [cite: 10]
+                    <ul>
+                        <li>Led and coordinated the house team across 5+ inter-house academic, cultural, and athletic championships. [cite: 25]</li>
+                        <li>Organized rigorous practice schedules and assigned strategic peer-level responsibilities. [cite: 26]</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="education" class="section-card">
+                <h2 class="section-title">Education</h2> [cite: 9]
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-title">Class 12 (CBSE) — 93%</div> [cite: 10]
+                        <div class="duration">2025 - 2026</div> [cite: 10]
+                    </div>
+                    <div class="institution">Mahaveer Public School</div> [cite: 10]
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-title">Class 10 (CBSE) — 88%</div> [cite: 10]
+                        <div class="duration">2023 - 2024</div> [cite: 10]
+                    </div>
+                    <div class="institution">Mahaveer Public School</div> [cite: 10]
+                </div>
+            </section>
+
+            <section id="projects" class="section-card">
+                <h2 class="section-title">Entrepreneurial Innovations & Projects</h2> [cite: 27]
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-title">Startup & Innovation Incubation Initiative</div> [cite: 28]
+                        <div class="duration">2023 - 2026</div> [cite: 29]
+                    </div>
+                    <ul>
+                        <li><strong>Rajasthan State Level Entrepreneurship/Startup Competition:</strong> Secured the prestigious 2nd Position [cite: 31] by engineering a dynamic, viable business model and presenting high-stakes pitches to industry panel judges[cite: 31, 32].</li>
+                        <li>Actively engaged in multiple bootcamps to hone expertise across comprehensive feasibility assessments, market analytics, and business design frameworks[cite: 30, 32].</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="skills" class="section-card">
+                <h2 class="section-title">Core Competencies</h2> [cite: 56]
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterSkills('all')">All Skills</button>
+                    <button class="filter-btn" onclick="filterSkills('advanced')">Advanced Level</button>
+                    <button class="filter-btn" onclick="filterSkills('intermediate')">Intermediate Level</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <span class="skill-badge" data-level="advanced">Leadership</span>
+                    <span class="skill-badge" data-level="advanced">Public Speaking</span>
+                    <span class="skill-badge" data-level="advanced">Entrepreneurship</span>
+                    <span class="skill-badge" data-level="advanced">Stage Anchoring</span>
+                    <span class="skill-badge" data-level="advanced">Event Management</span>
+                    <span class="skill-badge" data-level="advanced">Communication</span>
+                    <span class="skill-badge" data-level="advanced">Presentation Skills</span>
+                    <span class="skill-badge" data-level="advanced">Coordination & Planning</span>
+                    
+                    <span class="skill-badge" data-level="intermediate">Teamwork</span>
+                    <span class="skill-badge" data-level="intermediate">Problem Solving</span>
+                    <span class="skill-badge" data-level="intermediate">Decision Making</span>
+                    <span class="skill-badge" data-level="intermediate">Time Management</span>
+                    <span class="skill-badge" data-level="intermediate">Organizational Skills</span>
+                    <span class="skill-badge" data-level="intermediate">Adaptability</span>
+                    <span class="skill-badge" data-level="intermediate">Interpersonal Skills</span>
+                </div>
+            </section>
+
+            <section id="achievements" class="section-card">
+                <h2 class="section-title">Honors, Awards & Extracurriculars</h2> [cite: 34, 43]
+                <div class="timeline-item">
+                    <ul>
+                        <li><strong>2nd Position:</strong> State-level Startup Competition against 100+ structural entries[cite: 35, 36, 37].</li>
+                        <li><strong>3rd Prize:</strong> Inter-School Debate Championship (Advanced Oratory & Research)[cite: 38].</li>
+                        <li><strong>3rd Prize:</strong> Eco Achievers Competition (Environmental Sustainability Frameworks)[cite: 39].</li>
+                        <li><strong>Silver & Bronze Medals:</strong> Formally trained in Karate Martial Arts via state tournaments[cite: 40, 41, 53].</li>
+                        <li><strong>Stage Anchor & Logistical Lead:</strong> Emceed and anchored 10+ broad-scale events for audiences surpassing 500+ attendees[cite: 44, 46].</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function filterSkills(level) {
+            // Update active state class styling on clicked button
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Select and filter the display attributes of skill badges
+            const badges = document.querySelectorAll('.skill-badge');
+            badges.forEach(badge => {
+                if (level === 'all') {
+                    badge.classList.remove('hidden');
+                } else {
+                    const itemLevel = badge.getAttribute('data-level');
+                    if (itemLevel === level) {
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
